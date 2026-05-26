@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Kabupaten Magelang</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .hero {
+            background-color: #007bff;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        #canvas-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        canvas {
+            border: 1px solid #ccc;
+            max-width: 100%;
+        }
+        .gallery-item {
+            margin-bottom: 20px;
+        }
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Wisata Magelang</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-links navbar-nav mr-auto">
+                    <li class="nav-item active"><a class="nav-link" href="#" id="nav-home">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="nav-gallery">Galeri</a></li>
+                    <li class="nav-item admin-only" style="display:none;"><a class="nav-link" href="#" id="nav-admin">Admin Dashboard</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item" id="auth-nav">
+                        <button class="btn btn-outline-light" id="btn-login" data-toggle="modal" data-target="#loginModal">Login</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div id="main-content">
+        <!-- Home Page -->
+        <div id="page-home">
+            <div class="hero">
+                <div class="container">
+                    <h1>Selamat Datang di Kabupaten Magelang</h1>
+                    <p class="lead">Temukan pesona alam dan budaya yang menakjubkan.</p>
+                </div>
+            </div>
+
+            <div class="container mt-5">
+                <h2 class="text-center mb-4">Interaksi Canvas</h2>
+                <p class="text-center">Gunakan mouse (klik) dan keyboard (tombol panah) untuk berinteraksi dengan canvas.</p>
+                <div id="canvas-container">
+                    <canvas id="myCanvas" width="800" height="400"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Page -->
+        <div id="page-gallery" class="container mt-5" style="display:none;">
+            <h2>Galeri Wisata</h2>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <input type="text" id="filter-input" class="form-control" placeholder="Cari berdasarkan judul atau deskripsi...">
+                </div>
+                <div class="col-md-6 text-right">
+                    <select id="sort-select" class="form-control" style="width: auto; display: inline-block;">
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="title_asc">Judul A-Z</option>
+                        <option value="title_desc">Judul Z-A</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row" id="gallery-container">
+                <!-- Gallery items will be injected here -->
+            </div>
+        </div>
+
+        <!-- Admin Dashboard Page -->
+        <div id="page-admin" class="container mt-5" style="display:none;">
+            <h2>Admin Dashboard</h2>
+            <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="files-tab" data-toggle="tab" href="#files" role="tab">Kelola Berkas</a>
+                </li>
+            </ul>
+            <div class="tab-content" id="adminTabsContent">
+                <div class="tab-pane fade show active" id="files" role="tabpanel">
+                    <button class="btn btn-primary mb-3" data-toggle="modal" data-target="#fileModal" id="btn-add-file">Tambah Berkas</button>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Preview</th>
+                                <th>Judul</th>
+                                <th>Tipe</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-files-table">
+                            <!-- File rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Register Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Autentikasi</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="auth-form">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" id="auth-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" class="form-control" id="auth-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block" id="btn-submit-auth">Login</button>
+                        <p class="text-center mt-3">
+                            <a href="#" id="toggle-auth">Belum punya akun? Daftar di sini.</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Form Modal -->
+    <div class="modal fade" id="fileModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="fileModalTitle">Tambah Berkas</h5>
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="file-form">
+                        <input type="hidden" id="file-id">
+                        <div class="form-group">
+                            <label>Judul</label>
+                            <input type="text" class="form-control" id="file-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Deskripsi</label>
+                            <textarea class="form-control" id="file-description"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>URL Berkas (Gambar/Video)</label>
+                            <input type="url" class="form-control" id="file-url" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tipe Berkas</label>
+                            <select class="form-control" id="file-type">
+                                <option value="image">Gambar</option>
+                                <option value="video">Video</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success">Simpan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
